@@ -1,100 +1,172 @@
-# FireAlert
+# FireAlert – Volunteer Prototype
 
-An interactive academic technology-feasibility prototype exclusively for Nikos, a forest fire protection volunteer operating in Mournies, Chania, Greece. All application text is Greek. There is no resident mode or persona selector.
+## 1. Project Overview
 
-**This is not a real emergency warning service. All sensor readings, locations, and emergency scenarios are simulated. No connection to 112 or public authorities exists.**
+FireAlert Volunteer is an interactive academic prototype
+developed as part of a postgraduate group assignment
+on technological feasibility, climate change and
+forest fire protection.
 
-## Installation
+The prototype is designed exclusively for Nikos,
+a forest fire protection volunteer operating in
+Mournies, Chania, Greece.
 
-Requires Node.js 22+ and Bun (or npm).
+The application interface is entirely in Greek.
+There is no resident mode or persona selector.
 
-```sh
-bun install
-bun run dev
-```
+> IMPORTANT: This is an academic simulation, not a real
+> emergency warning service. All sensor readings,
+> locations and emergency scenarios are simulated.
+> No connection to 112 or public authorities exists.
 
-Open the local address printed by Vite. With npm, use `npm install` and `npm run dev` instead.
+## 2. Live Demonstration
 
-```sh
-bun run test     # simulation and routing checks
-bun run build   # production build
-bun run preview # preview production build
-```
+- [Interactive Prototype – GitHub Pages](https://manousosvalirakis.github.io/firealert-volunteer/)
+- [Source Code](https://github.com/ManousosValirakis/firealert-volunteer)
+- [Deployment Branch](https://github.com/ManousosValirakis/firealert-volunteer/tree/github-pages)
+- [GitHub Actions](https://github.com/ManousosValirakis/firealert-volunteer/actions)
 
-## Prototype
+## 3. Prototype Objectives
 
-- React 19, TanStack Start, TypeScript, Tailwind CSS v4, and Leaflet.
-- OpenStreetMap street map centered on Mournies, Chania, with standard attribution. Map tiles require internet access, but no API key.
-- Exactly two markers: Nikos's blue simulated location and the clickable Mournies sensor FA-02. No real GPS permissions are requested.
-- Temperature, humidity, smoke status, station location and measurement timestamp.
-- Normal: 28°C, humidity 48%, no smoke; green risk indicator.
-- Possible wildfire: 39°C, humidity 19%, smoke detected; orange, explicitly unconfirmed sensor alert.
-- Fictional official warning: red, explicitly simulated emergency message. Sensor measurements remain at the possible-wildfire values.
-- Shared scenario state immediately updates the phone, map markers, measurements and smartwatch.
-- Visual watch vibration on alert delivery; acknowledgement is reflected on both devices and resets on each scenario selection.
-- Five volunteer-specific protection instructions and a simulated official-warnings screen.
-- The fictional official-warning scenario is active initially. Selecting FA-02 reveals shared sensor readings below the map; no measurements appear before selection.
-- The amber smartwatch acknowledgement button becomes a non-interactive confirmation indicator and does not dismiss the active warning.
-- Side-by-side desktop devices and stacked mobile layout, with reduced-motion support.
+The main objectives of the prototype are:
 
-No authentication, database, private keys, or external sensor APIs. State lives only in memory and resets on page reload. The measurement time updates when a scenario is selected; the initial time is a fixed simulated value. Safety text is general information, not a substitute for instructions from emergency services.
+- To investigate the technological feasibility of
+  an interactive forest fire protection application.
+- To simulate environmental sensor monitoring.
+- To demonstrate synchronized notifications between
+  a smartphone and a smartwatch.
+- To provide volunteer-specific safety information.
+- To evaluate AI-assisted software development.
+- To investigate free static hosting alternatives.
 
-## Source structure
+## 4. Technology Stack
 
-`src/lib/firealert.ts` contains the scenarios and station data. `src/components/firealert/AreaMap.tsx` imports Leaflet after mounting to keep browser-only code outside SSR. `src/routes/index.tsx` shares simulation state across both devices. Design tokens and device styling live in `src/styles.css`.
+| Technology | Purpose |
+|---|---|
+| Lovable | AI-assisted prototype development |
+| React 19 | User interface development |
+| TanStack Start | Application framework |
+| TanStack Router | Application routing |
+| TypeScript | Type-safe application development |
+| Tailwind CSS v4 | Interface styling |
+| Leaflet | Interactive map |
+| OpenStreetMap | Geographical map tiles |
+| Vite | Application build system |
+| Bun | Dependency management |
+| GitHub | Source code and version control |
+| GitHub Actions | Automated build and deployment |
+| GitHub Pages | Static application hosting |
+| Gitleaks | Automated secret scanning |
 
----
+## 5. Prototype Functionality
 
-## Prototype refinement and alignment with Figma
+### Smartphone Interface
 
-The FireAlert functional prototype was refined to align
-with the low-fidelity Figma prototype developed during
-the design phase (Part B).
-
-The objective of this refinement was to improve usability,
-reduce visual complexity and ensure consistency between
-the design phase and the technological feasibility study
-(Part C).
-
-### Smartphone interface and navigation
-
-The smartphone interface now consists of five interactive
+The smartphone interface consists of five interactive
 states:
 
 1. **Home screen:** Displays the current risk level,
-   affected area and event confirmation status.
-2. **Interactive map:** Displays the simulated user
-   location and the three environmental sensor stations.
-3. **Sensor measurements:** Selecting FA-02 reveals a compact measurements panel below the map while preserving the current risk banner.
-4. **Safety instructions:** Provides five volunteer-specific protective actions.
+   volunteer role, patrol area and event confirmation
+   status.
+
+2. **Interactive map:** Displays Nikos's simulated
+   location and the Mournies environmental sensor FA-02.
+
+3. **Sensor measurements:** Selecting FA-02 reveals
+   a measurements panel below the map.
+
+4. **Safety instructions:** Provides five
+   volunteer-specific protective actions.
+
 5. **Official warnings:** Presents simulated warning
    information and clarifies that no live connection
    to the 112 emergency service exists.
 
-Navigation and return buttons follow the interaction
-flow defined in the original Figma prototype.
+### Smartwatch Interface
 
-### Interactive map improvements
+The smartwatch simulator provides:
 
-The map interface was simplified to reduce visual clutter.
+- Synchronized emergency notifications.
+- Visual vibration simulation.
+- Notification acknowledgement.
+- Confirmation of notification receipt.
+- Automatic acknowledgement reset when a new
+  scenario is selected.
 
-- Removed the three sensor location selection buttons.
-- Removed the permanently visible measurements panel.
-- Increased the available map display area.
-- Retained only the Mournies FA-02 sensor and Nikos's simulated location for this volunteer prototype.
-- Implemented progressively disclosed sensor measurements below the map.
+Acknowledging a notification does not dismiss
+the active emergency warning.
 
-Selecting a sensor marker displays:
+### Interactive Map
+
+The map is centered on Mournies, Chania, Greece.
+
+It contains exactly two markers:
+
+- Nikos's simulated location.
+- Environmental sensor station FA-02.
+
+Selecting the sensor marker reveals:
 
 - Sensor location and identifier.
 - Temperature.
 - Humidity.
 - Smoke detection status.
-- Latest measurement timestamp.
+- Measurement timestamp.
 
-### Usability improvements
+Measurements remain hidden until the sensor
+is selected.
 
-The modifications follow relevant Nielsen usability
+OpenStreetMap tiles require internet access,
+but no API key is required.
+
+No real GPS permissions are requested.
+
+## 6. Environmental Simulation Scenarios
+
+| Scenario | Temperature | Humidity | Smoke | Risk |
+|---|---:|---:|---|---|
+| Normal conditions | 28°C | 48% | No | Low |
+| Possible wildfire | 39°C | 19% | Yes | Increased |
+| Fictional official warning | 39°C | 19% | Yes | High |
+
+The fictional official-warning scenario is
+active initially.
+
+The possible-wildfire scenario represents an
+unconfirmed sensor indication.
+
+The official-warning scenario represents a
+fictional confirmed emergency event.
+
+All scenarios are simulated.
+
+Shared application state immediately updates
+the smartphone, smartwatch, map markers
+and sensor measurements.
+
+## 7. Alignment with the Figma Prototype
+
+The functional prototype was refined to align
+with the low-fidelity Figma prototype developed
+during the design phase (Part B).
+
+The refinement supports consistency between
+the design phase and the technological
+feasibility study (Part C).
+
+The main improvements include:
+
+- Simplified smartphone navigation.
+- Reduced visual complexity.
+- Increased available map display area.
+- Removal of unnecessary sensor selection buttons.
+- Progressive disclosure of sensor measurements.
+- Volunteer-specific safety instructions.
+- Synchronized smartphone and smartwatch alerts.
+- Clear distinction between unconfirmed sensor
+  indications and fictional official warnings.
+
+The design follows relevant Nielsen usability
 heuristics:
 
 - Visibility of system status.
@@ -104,30 +176,232 @@ heuristics:
 - Recognition rather than recall.
 - Aesthetic and minimalist design.
 
-Progressive disclosure is used to present information
-only when it is relevant to the user's current task.
+The interface supports side-by-side desktop
+devices, a stacked mobile layout and
+reduced-motion preferences.
 
-### Functional validation
+## 8. Source Code Structure
 
-The following functionality was successfully tested:
+The main application files include:
 
-- Navigation between all five smartphone states.
-- Navigation and return buttons.
-- Interactive map and sensor selection.
-- Normal environmental conditions scenario.
-- Possible wildfire scenario.
-- Simulated official warning scenario.
-- Screen preservation during scenario changes.
-- Smartphone and smartwatch synchronization.
-- Notification acknowledgement.
-- Sensor measurements for the Mournies FA-02 station.
+- `src/lib/firealert.ts`
+  - Simulation scenarios and environmental sensor data.
 
-### Preserved functionality
+- `src/components/firealert/AreaMap.tsx`
+  - Interactive Leaflet map.
+  - Browser-side map initialization.
 
-The refinement preserves the existing technology stack,
-simulated environmental data, smartwatch interface,
-notification synchronization and scenario control panel.
+- `src/routes/index.tsx`
+  - Main application interface.
+  - Shared simulation state.
+  - Smartphone and smartwatch synchronization.
 
-The application remains an academic functional prototype
-and is not intended for operational emergency management.
-All sensor readings and emergency scenarios are simulated.
+- `src/routes/__root.tsx`
+  - Root application layout.
+
+- `src/router.tsx`
+  - Application routing configuration.
+
+- `src/styles.css`
+  - Design tokens and interface styling.
+
+- `vite.config.ts`
+  - Application build configuration.
+
+## 9. Local Installation
+
+Requires Node.js 22+ and Bun.
+
+```sh
+bun install
+bun run dev
+```
+
+Open the local address printed by Vite.
+
+Alternatively, npm can be used:
+
+```sh
+npm install
+npm run dev
+```
+
+Additional development commands:
+
+```sh
+bun run test
+bun run build
+bun run preview
+```
+
+## 10. Repository Branch Strategy
+
+The repository contains two independent branches.
+
+| Branch | Purpose |
+|---|---|
+| main | Original Lovable source code and synchronization |
+| github-pages | Static hosting configuration and automated deployment |
+
+The original Lovable application configuration
+is preserved in the main branch.
+
+The github-pages branch contains the additional
+configuration required for static hosting.
+
+Changes to the main branch are not automatically
+included in the deployment branch.
+
+## 11. GitHub Pages Deployment
+
+The free Lovable publishing limitation motivated
+the investigation of an alternative hosting solution.
+
+We adapted the application for static hosting
+through the following steps:
+
+1. Created a separate github-pages branch.
+2. Enabled TanStack Start SPA mode.
+3. Configured the Vite base path.
+4. Configured the TanStack Router base path.
+5. Updated absolute asset and navigation paths.
+6. Created an automated GitHub Actions workflow.
+7. Generated the production build.
+8. Converted the generated SPA shell into index.html.
+9. Prepared and uploaded the GitHub Pages artifact.
+10. Configured deployment environment permissions.
+11. Published the application through GitHub Pages.
+
+The deployment workflow is located at:
+
+`.github/workflows/build-pages.yml`
+
+The generated static website is located at:
+
+`.output/public/`
+
+The application is hosted without requiring
+a dedicated application server or a paid
+Lovable publishing subscription.
+
+## 12. Automated Build and Deployment
+
+The deployment pipeline follows this sequence:
+
+```text
+Push to github-pages branch
+           |
+           v
+Install dependencies
+           |
+           v
+Build application
+           |
+           v
+Prepare static website
+           |
+           v
+Upload GitHub Pages artifact
+           |
+           v
+Deploy to GitHub Pages
+```
+
+The deployment environment is configured
+to allow publication from the github-pages branch.
+
+## 13. Security Validation
+
+Before making the repository public,
+we performed the following preventive checks:
+
+- Reviewed the .gitignore configuration.
+- Inspected Lovable project metadata.
+- Checked the repository for visible
+  environment configuration files.
+- Performed automated secret scanning
+  with Gitleaks.
+
+The Gitleaks workflow completed successfully
+without reporting detected secrets.
+
+The security workflow is located at:
+
+`.github/workflows/secret-scan.yml`
+
+Automated secret scanning does not guarantee
+the absence of every possible sensitive value.
+
+## 14. Functional Validation
+
+The published GitHub Pages application
+was manually tested.
+
+| Test | Result |
+|---|---|
+| Smartphone home screen | PASS |
+| Smartwatch interface | PASS |
+| Notification acknowledgement | PASS |
+| OpenStreetMap loading | PASS |
+| Sensor selection and measurements | PASS |
+| Safety instructions | PASS |
+| Official warnings screen | PASS |
+| Switching between three scenarios | PASS |
+| Smartphone and smartwatch synchronization | PASS |
+| Browser refresh without errors | PASS |
+
+**Total successful tests: 10/10**
+
+**Functional test success rate: 100%**
+
+These results refer exclusively to the
+manual functional tests performed on
+the published prototype.
+
+They do not represent a formal usability
+evaluation involving external participants.
+
+## 15. Technological Feasibility Conclusions
+
+The implementation demonstrates that
+AI-assisted development tools can support
+the rapid construction of interactive
+academic prototypes.
+
+The successful adaptation of the application
+for GitHub Pages also demonstrates the
+feasibility of alternative static hosting
+without dependence on the commercial
+publishing service of Lovable.
+
+The functional validation supports the
+technological feasibility of the proposed
+solution at prototype level.
+
+Further development and evaluation would
+be required before operational deployment.
+
+## 16. Limitations
+
+- All environmental sensor readings are simulated.
+- All emergency scenarios are fictional.
+- The user location is simulated.
+- No real GPS tracking is performed.
+- No real smartwatch hardware is connected.
+- No connection to 112 or public authorities exists.
+- No authentication or database is implemented.
+- No external environmental sensor API is used.
+- Application state is stored in memory.
+- Application state resets on page reload.
+- Measurement timestamps update when scenarios
+  are selected.
+- OpenStreetMap tiles require internet access.
+- No formal external-user usability study
+  has been conducted.
+
+The prototype is intended exclusively for
+academic research and technological
+feasibility evaluation.
+
+It must not be used for operational
+emergency management.
