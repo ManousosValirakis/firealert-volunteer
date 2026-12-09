@@ -30,7 +30,19 @@ jobs:
       - name: Build application
         run: bun run build
 
-      - name: Inspect build output
+      - name: Prepare static website
         run: |
-          ls -la
-          find . -path './node_modules' -prune -o -name '*.html' -print
+          cp .output/public/_shell.html .output/public/index.html
+          touch .output/public/.nojekyll
+
+      - name: Inspect static website
+        run: |
+          ls -la .output/public
+          find .output/public -type f
+
+      - name: Upload static build
+        uses: actions/upload-artifact@v4
+        with:
+          name: firealert-volunteer-static
+          path: .output/public
+          include-hidden-files: true
