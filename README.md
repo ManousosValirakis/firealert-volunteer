@@ -1,6 +1,6 @@
 # FireAlert
 
-An interactive academic technology-feasibility prototype for early wildfire detection and citizen protection, intended for residents near forests in Greece. All application text is Greek.
+An interactive academic technology-feasibility prototype exclusively for Nikos, a forest fire protection volunteer operating in Mournies, Chania, Greece. All application text is Greek. There is no resident mode or persona selector.
 
 **This is not a real emergency warning service. All sensor readings, locations, and emergency scenarios are simulated. No connection to 112 or public authorities exists.**
 
@@ -24,15 +24,17 @@ bun run preview # preview production build
 ## Prototype
 
 - React 19, TanStack Start, TypeScript, Tailwind CSS v4, and Leaflet.
-- OpenStreetMap street map centered on Chania, Crete, with standard attribution. Map tiles require internet access, but no API key.
-- A blue simulated user location and three clickable sensor stations near Perivolia, Mournies, and Nerokourou.
+- OpenStreetMap street map centered on Mournies, Chania, with standard attribution. Map tiles require internet access, but no API key.
+- Exactly two markers: Nikos's blue simulated location and the clickable Mournies sensor FA-02. No real GPS permissions are requested.
 - Temperature, humidity, smoke status, station location and measurement timestamp.
 - Normal: 28°C, humidity 48%, no smoke; green risk indicator.
 - Possible wildfire: 39°C, humidity 19%, smoke detected; orange, explicitly unconfirmed sensor alert.
 - Fictional official warning: red, explicitly simulated emergency message. Sensor measurements remain at the possible-wildfire values.
 - Shared scenario state immediately updates the phone, map markers, measurements and smartwatch.
 - Visual watch vibration on alert delivery; acknowledgement is reflected on both devices and resets on each scenario selection.
-- Protection instructions and prototype-information panels.
+- Five volunteer-specific protection instructions and a simulated official-warnings screen.
+- The fictional official-warning scenario is active initially. Selecting FA-02 reveals shared sensor readings below the map; no measurements appear before selection.
+- The amber smartwatch acknowledgement button becomes a non-interactive confirmation indicator and does not dismiss the active warning.
 - Side-by-side desktop devices and stacked mobile layout, with reduced-motion support.
 
 No authentication, database, private keys, or external sensor APIs. State lives only in memory and resets on page reload. The measurement time updates when a scenario is selected; the initial time is a fixed simulated value. Safety text is general information, not a substitute for instructions from emergency services.
@@ -56,16 +58,16 @@ the design phase and the technological feasibility study
 
 ### Smartphone interface and navigation
 
-The smartphone interface now consists of four interactive
-screens:
+The smartphone interface now consists of five interactive
+states:
 
 1. **Home screen:** Displays the current risk level,
    affected area and event confirmation status.
 2. **Interactive map:** Displays the simulated user
    location and the three environmental sensor stations.
-3. **Safety instructions:** Provides guidance and
-   recommended protective actions.
-4. **Official warnings:** Presents simulated warning
+3. **Sensor measurements:** Selecting FA-02 reveals a compact measurements panel below the map while preserving the current risk banner.
+4. **Safety instructions:** Provides five volunteer-specific protective actions.
+5. **Official warnings:** Presents simulated warning
    information and clarifies that no live connection
    to the 112 emergency service exists.
 
@@ -79,8 +81,8 @@ The map interface was simplified to reduce visual clutter.
 - Removed the three sensor location selection buttons.
 - Removed the permanently visible measurements panel.
 - Increased the available map display area.
-- Preserved all three interactive sensor markers.
-- Implemented sensor measurement popups.
+- Retained only the Mournies FA-02 sensor and Nikos's simulated location for this volunteer prototype.
+- Implemented progressively disclosed sensor measurements below the map.
 
 Selecting a sensor marker displays:
 
@@ -109,7 +111,7 @@ only when it is relevant to the user's current task.
 
 The following functionality was successfully tested:
 
-- Navigation between all four smartphone screens.
+- Navigation between all five smartphone states.
 - Navigation and return buttons.
 - Interactive map and sensor selection.
 - Normal environmental conditions scenario.
@@ -118,7 +120,7 @@ The following functionality was successfully tested:
 - Screen preservation during scenario changes.
 - Smartphone and smartwatch synchronization.
 - Notification acknowledgement.
-- Sensor measurement popup for the Perivolia station.
+- Sensor measurements for the Mournies FA-02 station.
 
 ### Preserved functionality
 
